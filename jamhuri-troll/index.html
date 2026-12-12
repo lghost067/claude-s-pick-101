@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Jamhuri Day</title>
+<meta name="claude:search" content="A prank greeting page that opens with a waving Kenyan flag, confetti and a Happy Jamhuri Day message and a celebrate button; tapping it glitches the page into a loud black and red wake-up call telling students to go study for Monday's CATs and finish their assignments, while a duck laughing sound effect plays. It shows a live countdown to Monday morning and a stack of fake deadline notifications in English. A meme, troll or rickroll-style joke page in Kenyan flag colours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--blk:#0a0a0a;--red:#bb0000;--grn:#006b3f;--wht:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--grn);color:var(--wht);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+section{min-height:100%;display:grid;place-items:center;padding:32px max(5vw,16px);text-align:center;position:relative}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.5px}
+button{font:600 17px Inter,system-ui,sans-serif;min-height:48px;padding:12px 26px;border-radius:999px;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* party */
+#party{background:radial-gradient(circle at 50% 35%,#0a8a52,var(--grn) 70%);overflow:hidden}
+#party .in{position:relative;z-index:2;display:grid;gap:20px;justify-items:center;max-width:720px}
+#flag{width:min(78vw,440px);height:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35));transform-origin:0 50%;animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:perspective(600px) rotateY(-8deg) skewY(-2deg)}50%{transform:perspective(600px) rotateY(8deg) skewY(2deg)}}
+#party h1{font-size:clamp(44px,10vw,92px)}
+#party p{margin:0;font-size:clamp(17px,2.4vw,21px);max-width:34ch}
+#party button{background:var(--wht);color:var(--blk);box-shadow:0 6px 0 var(--red)}
+#party small{opacity:.8;font-size:14px}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
+/* glitch */
+.glitch #party{animation:shake .12s linear infinite}
+.glitch #party .in{animation:rip .6s steps(6) forwards}
+@keyframes shake{0%{transform:translate(0)}25%{transform:translate(-8px,4px)}50%{transform:translate(6px,-6px)}75%{transform:translate(-4px,-3px)}100%{transform:translate(0)}}
+@keyframes rip{0%{transform:none;opacity:1}40%{transform:skewX(25deg) scaleY(.6)}70%{transform:skewX(-35deg) scaleX(1.4);opacity:.6}100%{transform:scale(0,.02);opacity:0}}
+
+/* wake up */
+#wake{background:var(--blk)}
+[hidden]{display:none!important}
+#wake .in{display:grid;gap:24px;justify-items:center;max-width:820px;width:100%}
+#wake .siren{width:110px;height:110px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(187,0,0,.7);animation:pulse 1s infinite}
+#wake .siren svg{width:60px}
+@keyframes pulse{70%{box-shadow:0 0 0 34px rgba(187,0,0,0)}100%{box-shadow:0 0 0 0 rgba(187,0,0,0)}}
+#wake h2{font-size:clamp(64px,16vw,150px);color:var(--red);animation:slam .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes slam{from{transform:scale(3);opacity:0}to{transform:none;opacity:1}}
+#wake .msg{font:800 clamp(24px,4.6vw,42px)/1.15 Inter,system-ui,sans-serif;margin:0;max-width:22ch}
+#wake .msg span{color:var(--red)}
+.clock{display:grid;gap:6px;background:#161616;border:2px solid var(--red);border-radius:16px;padding:18px 22px;width:min(100%,520px)}
+.clock b{font:400 clamp(34px,7vw,56px)/1 Anton,Impact,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.clock div{font-size:15px;opacity:.85}
+#notes{list-style:none;margin:0;padding:0;display:grid;gap:10px;width:min(100%,520px);text-align:left}
+#notes li{background:#1e1e1e;border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;animation:drop .4s ease-out both}
+#notes li i{grid-row:span 2;width:38px;height:38px;border-radius:10px;background:var(--red);display:grid;place-items:center;font:400 18px Anton,sans-serif;font-style:normal}
+#notes li:nth-child(even) i{background:var(--grn)}
+#notes li strong{font-size:15px}
+#notes li span{font-size:14px;opacity:.75}
+@keyframes drop{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+#wake .bye{font-size:15px;opacity:.7;margin:0}
+#again{background:var(--wht);color:var(--blk);box-shadow:0 6px 0 var(--grn)}
+.stripe{position:absolute;left:0;right:0;height:10px;background:linear-gradient(90deg,var(--blk) 0 25%,var(--red) 25% 50%,var(--grn) 50% 75%,var(--wht) 75%)}
+.stripe.t{top:0}.stripe.b{bottom:0}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="party">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="in">
+    <svg id="flag" viewBox="0 0 300 200" role="img" aria-label="Flag of Kenya">
+      <rect width="300" height="200" fill="#fff"/>
+      <rect width="300" height="60" fill="#0a0a0a"/>
+      <rect y="70" width="300" height="60" fill="#bb0000"/>
+      <rect y="140" width="300" height="60" fill="#006b3f"/>
+      <g stroke="#fff" stroke-width="5" stroke-linecap="round">
+        <line x1="112" y1="172" x2="188" y2="28"/>
+        <line x1="188" y1="172" x2="112" y2="28"/>
+      </g>
+      <g fill="#fff">
+        <path d="M188 28 l-4 -16 l12 10 z"/>
+        <path d="M112 28 l4 -16 l-12 10 z"/>
+      </g>
+      <path d="M150 22 C188 50 188 150 150 178 C112 150 112 50 150 22Z" fill="#0a0a0a"/>
+      <path d="M150 22 C168 50 168 150 150 178 C132 150 132 50 150 22Z" fill="#bb0000"/>
+      <g fill="#fff">
+        <path d="M150 62 C156 72 156 84 150 92 C144 84 144 72 150 62Z"/>
+        <path d="M150 108 C156 116 156 128 150 138 C144 128 144 116 150 108Z"/>
+        <ellipse cx="150" cy="100" rx="4" ry="5"/>
+      </g>
+    </svg>
+    <h1>Happy Jamhuri Day!</h1>
+    <p>63 years of uhuru, wasee. Kenya at its finest. Today we chill, we eat nyama choma, we celebrate.</p>
+    <button id="party-btn" type="button">Sherehekea 🎉</button>
+    <small>Tap to celebrate</small>
+  </div>
+</section>
+
+<section id="wake" hidden>
+  <div class="stripe t"></div>
+  <div class="in">
+    <div class="siren" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a1 1 0 0 1 1 1v1.1A7 7 0 0 1 19 11v5l2 2v1H3v-1l2-2v-5a7 7 0 0 1 6-6.9V3a1 1 0 0 1 1-1Zm-2 19h4a2 2 0 0 1-4 0Z"/></svg>
+    </div>
+    <h2>AYA SASA.</h2>
+    <p class="msg">Enda usomee <span>CATs za Monday</span> na umalize <span>assignments</span> 😂</p>
+    <div class="clock">
+      <div>CAT inaanza Monday 8:00am. Time remaining:</div>
+      <b id="left">--</b>
+    </div>
+    <ul id="notes"></ul>
+    <p class="bye">seriously go study👀</p>
+    <button id="again" type="button">troll me again 😭🧎‍♂️</button>
+  </div>
+  <div class="stripe b"></div>
+</section>
+
+<script>
+{
+  const party = document.getElementById('party');
+  const wake = document.getElementById('wake');
+  const cvs = document.getElementById('fx');
+  const ctx = cvs.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cols = ['#0a0a0a', '#bb0000', '#006b3f', '#ffffff'];
+  let bits = [], raf = 0, tick = 0;
+
+  const notes = [
+    ['!', 'CAT 1: Monday 8:00am', "That topic you didn't understand? It's in the CAT."],
+    ['A', 'Assignment due 10am', "That's the real deadline."],
+    ['!', 'Class rep', '"giys the cat is at 8am confirmed" (not a typo btw😭)'],
+    ['%', 'Your grades', 'Looking at you in disappointment.']
+  ];
+
+  function size() {
+    cvs.width = cvs.clientWidth * devicePixelRatio;
+    cvs.height = cvs.clientHeight * devicePixelRatio;
+  }
+  const ro = new ResizeObserver(size);
+  ro.observe(cvs);
+
+  function spawn() {
+    const w = cvs.width;
+    bits = Array.from({ length: 140 }, () => ({
+      x: Math.random() * w,
+      y: -Math.random() * cvs.height,
+      s: (6 + Math.random() * 8) * devicePixelRatio,
+      v: (1.5 + Math.random() * 3) * devicePixelRatio,
+      r: Math.random() * 6,
+      dr: (Math.random() - .5) * .2,
+      c: cols[Math.floor(Math.random() * 4)]
+    }));
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, cvs.width, cvs.height);
+    for (const b of bits) {
+      b.y += b.v; b.r += b.dr; b.x += Math.sin(b.r) * .8;
+      if (b.y > cvs.height) { b.y = -20; b.x = Math.random() * cvs.width; }
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.rotate(b.r);
+      ctx.fillStyle = b.c;
+      ctx.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2);
+      ctx.restore();
+    }
+    raf = requestAnimationFrame(draw);
+  }
+
+  const laugh = new Audio('duck-laugh.mp3');
+  laugh.preload = 'auto';
+  function siren() {
+    try {
+      laugh.currentTime = 0;
+      const p = laugh.play();
+      if (p) p.catch(() => {});
+    } catch (e) {}
+  }
+
+  function nextMonday() {
+    const now = new Date(), t = new Date(now);
+    t.setHours(8, 0, 0, 0);
+    let add = (1 - now.getDay() + 7) % 7;
+    if (add === 0 && now >= t) add = 7;
+    t.setDate(t.getDate() + add);
+    return t;
+  }
+
+  function countdown() {
+    const ms = nextMonday() - new Date();
+    const s = Math.max(0, Math.floor(ms / 1000));
+    const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600);
+    const m = Math.floor(s % 3600 / 60), sec = s % 60;
+    const p = n => String(n).padStart(2, '0');
+    document.getElementById('left').textContent = `${d}d ${p(h)}h ${p(m)}m ${p(sec)}s`;
+  }
+
+  function troll() {
+    if (party.hidden) return;
+    document.body.classList.add('glitch');
+    siren();
+    setTimeout(() => {
+      cancelAnimationFrame(raf);
+      document.body.classList.remove('glitch');
+      party.hidden = true;
+      wake.hidden = false;
+      document.getElementById('notes').innerHTML = notes.map((n, i) =>
+        `<li style="animation-delay:${.5 + i * .35}s"><i>${n[0]}</i><strong>${n[1]}</strong><span>${n[2]}</span></li>`
+      ).join('');
+      countdown();
+      tick = setInterval(countdown, 1000);
+      scrollTo(0, 0);
+    }, still ? 0 : 650);
+  }
+
+  function start() {
+    clearInterval(tick);
+    wake.hidden = true;
+    party.hidden = false;
+    size();
+    spawn();
+    if (!still) draw();
+  }
+
+  document.getElementById('party-btn').addEventListener('click', () => {
+    troll();
+  });
+  document.getElementById('again').addEventListener('click', start);
+
+  start();
+}
+</script>
+</body>
+</html>
