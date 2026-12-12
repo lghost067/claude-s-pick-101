@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happy Jamhuri Day</title>
-<meta name="claude:search" content="A prank greeting page that opens with a waving Kenyan flag, confetti and a Happy Jamhuri Day message, then glitches into a loud black and red wake-up call telling students to go study for Monday's CATs and finish their assignments. It shows a live countdown to Monday morning and a stack of fake deadline notifications in English. A meme, troll or rickroll-style joke page in Kenyan flag colours.">
+<meta name="claude:search" content="A prank greeting page that opens with a waving Kenyan flag, confetti and a Happy Jamhuri Day message and a celebrate button; tapping it glitches the page into a loud black and red wake-up call telling students to go study for Monday's CATs and finish their assignments. It shows a live countdown to Monday morning and a stack of fake deadline notifications in English. A meme, troll or rickroll-style joke page in Kenyan flag colours.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -123,7 +123,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   const ctx = cvs.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cols = ['#0a0a0a', '#bb0000', '#006b3f', '#ffffff'];
-  let bits = [], raf = 0, timer = 0, audio = null, tick = 0;
+  let bits = [], raf = 0, audio = null, tick = 0;
 
   const notes = [
     ['!', 'CAT 1: Monday 8:00am', "That topic you didn't understand? It's in the CAT."],
@@ -203,7 +203,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   }
 
   function troll() {
-    clearTimeout(timer);
     if (party.hidden) return;
     document.body.classList.add('glitch');
     if (audio) siren();
@@ -228,7 +227,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     size();
     spawn();
     if (!still) draw();
-    timer = setTimeout(troll, 5000);
   }
 
   document.getElementById('party-btn').addEventListener('click', () => {
